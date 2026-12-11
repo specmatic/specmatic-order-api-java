@@ -37,10 +37,10 @@ Verified on the same branch with Enterprise v1.31.1 and Core v2.58.1.
 ## Level 3 · Mock Inventory and run the full suite
 
 1. Restore the three Inventory SOAP fixtures in [wsdls/inventory_examples](wsdls/inventory_examples) from the upstream sample. In [specmatic.yaml](specmatic.yaml), add [inventory.wsdl](wsdls/inventory.wsdl) as a dependency with `wsdl.type: mock` on port 9000. The plugin's `validate_config` tool accepted the config.
-2. Start a fresh app instance so the in-memory data starts from its default state.
+2. Start a fresh app instance with `--environment=test` to seed the in-memory products and orders required by the examples.
 
    ```sh
-   INVENTORY_API_URL=http://127.0.0.1:9000/ws java -jar target/order-api-1.0-SNAPSHOT.jar --server.address=127.0.0.1
+   INVENTORY_API_URL=http://127.0.0.1:9000/ws java -jar target/order-api-1.0-SNAPSHOT.jar --server.address=127.0.0.1 --environment=test
    ```
 
 3. Call `run_test_suite` with the absolute `configPath` and omit the filter. In Enterprise v1.31.1, MCP stopped before executing tests because its configured-example validator does not support WSDL. See the [MCP preflight log](.specmatic-mcp/680511c1-df67-49ea-9222-9d47899e4356/mcp-tool.log).
@@ -54,3 +54,9 @@ The CLI loaded all three SOAP fixtures, started the mock, and ran the unfiltered
 
 - [HTML coverage report](build/reports/specmatic/test/html/index.html)
 - [CTRF JSON](build/reports/specmatic/test/ctrf/ctrf-report.json)
+
+### Comparison with main
+
+Ran main at `39a2f2e` using its existing `ContractTestUsingCLITest` harness and the same Enterprise v1.31.1 runtime. In the temporary checkout, the test launcher pointed to the installed Enterprise JAR. Main passed all 293 tests and covered 25 of 36 eligible operation/response combinations (69%).
+
+The earlier onboarding run started without `--environment=test`. Its 20 failures were HTTP 404s on seven item-route combinations that expected HTTP 200. With the test seed enabled, the onboarding rerun passed all 293 tests and matched main's coverage status, attempts, and matches for all 36 eligible combinations. The onboarding report also lists `GET /internal/metrics` as missing from the spec. Main filters that endpoint out, and it is outside the coverage denominator.
