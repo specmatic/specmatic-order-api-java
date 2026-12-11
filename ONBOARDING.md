@@ -60,3 +60,15 @@ The CLI loaded all three SOAP fixtures, started the mock, and ran the unfiltered
 Ran main at `39a2f2e` using its existing `ContractTestUsingCLITest` harness and the same Enterprise v1.31.1 runtime. In the temporary checkout, the test launcher pointed to the installed Enterprise JAR. Main passed all 293 tests and covered 25 of 36 eligible operation/response combinations (69%).
 
 The earlier onboarding run started without `--environment=test`. Its 20 failures were HTTP 404s on seven item-route combinations that expected HTTP 200. With the test seed enabled, the onboarding rerun passed all 293 tests and matched main's coverage status, attempts, and matches for all 36 eligible combinations. The onboarding report also lists `GET /internal/metrics` as missing from the spec. Main filters that endpoint out, and it is outside the coverage denominator.
+
+## Level 4 · Increase coverage with generated negative examples
+
+1. Use the plugin's `generate_openapi_examples` with the absolute path to the OpenAPI file. Generate the missing-resource cases with `STATUS='404'` and the product image case with `METHOD='PUT' && PATH='/products/{id}/image' && STATUS='415'`. Specmatic discovers the generated [external examples](openapi/api_order_v5_examples) beside the contract.
+2. Review the generated values. Use a deliberately absent ID, meaningful error fields, and the existing JPEG for the multipart 404 test. Let the test configuration supply authentication. Keep the OpenAPI contract unchanged.
+3. For the focused run, use a temporary copy of `specmatic.yaml` at the repo root with the SOAP dependency and its component entries removed. These requests finish without reaching Inventory. Call `validate_all_examples`, then call `run_contract_test` with `STATUS='404' || (METHOD='PUT' && STATUS='415')`. The plugin accepted all eight external examples, and all eight contract tests passed.
+4. Run the full suite with the original config and seeded app as in Level 3. The Enterprise CLI ran **301 tests with zero failures**. API coverage increased from **69% (25/36)** to **89% (32/36)**. The seven 404 examples added seven covered operation/response combinations.
+
+The image-upload 415 test passed. The coverage report lists its concrete path as missing in the spec and leaves the templated 415 row uncovered, so the test did not increase the coverage percentage. An exploratory GET /orders 400 example validated but returned 200 during testing and was removed.
+
+- [Focused plugin report](.specmatic-mcp/b5724a30-f878-4886-a5da-dd1669a954dc/test/html/index.html)
+- [Full coverage report](build/reports/specmatic/test/html/index.html)
