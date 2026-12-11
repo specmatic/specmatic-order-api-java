@@ -1,0 +1,28 @@
+{
+  "http-request": {
+    "path": "/products/999999/image",
+    "method": "PUT",
+    "headers": {
+      "Content-Type": "multipart/form-data"
+    },
+    "multipart-formdata": [
+      {
+        "name": "image",
+        "filename": "@openapi/box_image.jpg",
+        "contentType": "image/jpeg"
+      }
+    ]
+  },
+  "http-response": {
+    "status": 404,
+    "body": {
+      "timestamp": "(string)",
+      "status": 404,
+      "error": "Not Found",
+      "message": "Product with id 999999 does not exist"
+    },
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}

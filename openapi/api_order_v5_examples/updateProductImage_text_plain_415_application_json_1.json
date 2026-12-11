@@ -1,0 +1,22 @@
+{
+  "http-request": {
+    "path": "/products/10/image",
+    "method": "PUT",
+    "headers": {
+      "Content-Type": "text/plain"
+    },
+    "body": "unsupported request body"
+  },
+  "http-response": {
+    "status": 415,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "timestamp": "(string)",
+      "status": 415,
+      "error": "Unsupported Media Type",
+      "message": "(string)"
+    }
+  }
+}

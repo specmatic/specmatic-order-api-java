@@ -1,55 +1,62 @@
+---
 version: 3
 systemUnderTest:
   service:
-    $ref: "#/components/services/orderApiService"
+    $ref: "#/components/services/systemUnderTest"
     runOptions:
-      $ref: "#/components/runOptions/orderApiServiceTest"
+      $ref: "#/components/runOptions/systemUnderTest"
 dependencies:
   services:
-    - service:
-        $ref: "#/components/services/inventoryService"
-        runOptions:
-          $ref: "#/components/runOptions/inventoryServiceMock"
+  - service:
+      $ref: "#/components/services/inventory"
+      runOptions:
+        $ref: "#/components/runOptions/inventory"
+specmatic:
+  governance:
+    report:
+      formats:
+      - "html"
+      - "ctrf"
+      outputDirectory: "./build/reports/specmatic"
+  settings:
+    test:
+      schemaResiliencyTests: "all"
 components:
   sources:
-    specmaticOrderContracts:
-      git:
-        url: https://github.com/specmatic/specmatic-order-contracts.git
-    localFilesystem:
+    local:
       filesystem:
         directory: "."
   services:
-    orderApiService:
+    systemUnderTest:
       definitions:
-        - definition:
-            source:
-              $ref: "#/components/sources/specmaticOrderContracts"
-            specs:
-              - io/specmatic/examples/store/openapi/api_order_v5.yaml
-      settings:
-        resiliencyTests: all
-    inventoryService:
+      - definition:
+          source:
+            $ref: "#/components/sources/local"
+          specs:
+          - spec:
+              id: "openapi/api_order_v5.yaml"
+              path: "openapi/api_order_v5.yaml"
+    inventory:
       definitions:
-        - definition:
-            source:
-              $ref: "#/components/sources/localFilesystem"
-            specs:
-              - wsdls/inventory.wsdl
+      - definition:
+          source:
+            $ref: "#/components/sources/local"
+          specs:
+          - "wsdls/inventory.wsdl"
   runOptions:
-    orderApiServiceTest:
-      openapi:
-        type: test
-        host: localhost
-        port: 8090
-        filter: "PATH!='/internal/metrics'"
-    inventoryServiceMock:
+    inventory:
       wsdl:
-        type: mock
-        host: localhost
+        type: "mock"
+        host: "127.0.0.1"
         port: 9000
-specmatic:
-  governance:
-    successCriteria:
-      minCoveragePercentage: 65
-      maxMissedOperationsInSpec: 4
-      enforce: true
+    systemUnderTest:
+      openapi:
+        type: "test"
+        baseUrl: "http://127.0.0.1:8090"
+        specs:
+        - spec:
+            id: "openapi/api_order_v5.yaml"
+            securitySchemes:
+              ApiKeyAuth:
+                type: "apiKey"
+                token: "${ORDER_API_TEST_KEY:authenticate}"

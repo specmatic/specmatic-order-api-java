@@ -1,0 +1,18 @@
+{
+  "http-request": {
+    "path": "/orders/999999",
+    "method": "GET"
+  },
+  "http-response": {
+    "status": 404,
+    "body": {
+      "timestamp": "(string)",
+      "status": 404,
+      "error": "Not Found",
+      "message": "Order with id 999999 not found"
+    },
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}
