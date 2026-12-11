@@ -1,0 +1,56 @@
+# Specmatic onboarding notes
+
+Start with an existing Kotlin Spring Boot app and a local OpenAPI contract. Get a lint baseline, run a focused contract test and open its coverage report, then mock the downstream service and run the full suite.
+
+## Level 1 · Lenient OpenAPI linting
+
+Run on 2026-12-11 on the `onboarding/no-specmatic` branch.
+
+1. In the Specmatic Enterprise plugin, call the `lint_openapi_spec` MCP tool. Set `specPath` to the absolute path of [openapi/api_order_v5.yaml](openapi/api_order_v5.yaml) and set `ruleset` to `lenient`. No app startup or Specmatic configuration is required for this step.
+2. Save the tool's structured SARIF response as [reports/openapi-lenient.sarif](reports/openapi-lenient.sarif).
+
+The tool completed and returned **213 findings** across 29 rules, including **24 errors** and **189 warnings**. The most frequent error rules were `schema-definition-camel-case` (12) and `security-defined` (5). The most frequent warning rules were `header-required-for-content-type-response` (36) and `rate-limit-headers` (36).
+
+### Lint report formats
+
+- **Enterprise plugin:** The installed `lint_openapi_spec` MCP tool returns SARIF 2.1.0 only. It has no output format option.
+- **Enterprise CLI:** The existing `lint` command generates SARIF and a native HTML report. The workshop run above used the plugin.
+- codex was able to visualise the sarif output upon prompting but it wasn't the best viz.
+
+
+
+## Level 2 · Contract test coverage
+
+Verified on the same branch with Enterprise v1.31.1 and Core v2.58.1.
+
+1. Use the plugin's `get_runtime_info` and `check_license` tools to confirm the runtime and an active license.
+2. Call `generate_config` with the absolute repo-root path to `specmatic.yaml`, `expectedConfigIdentity: null` for a new file, and `systemUnderTest` set to `specificationPath: openapi/api_order_v5.yaml` and `baseUrl: http://127.0.0.1:8090`. The generated config enables HTML and CTRF reports.
+3. For this sample, call `add_security_scheme_to_config` with the generated config path and identity, `serviceName: systemUnderTest`, `specificationIdOrPath: openapi/api_order_v5.yaml`, `schemeName: ApiKeyAuth`, and `type: apiKey`. The sample config uses `ORDER_API_TEST_KEY` with the application's built-in local demo fallback. The tool validated the update.
+4. Build with `mvn -B -ntp clean verify`. Start the app with `java -jar target/order-api-1.0-SNAPSHOT.jar --server.address=127.0.0.1` and check `http://127.0.0.1:8090/actuator/health` for `UP`.
+5. Call `run_contract_test` with the absolute `configPath` and the filter `METHOD='GET' && PATH='/orders' && STATUS='200'`. This order read works with the sample's local data and requires no Inventory mock. The filter is specific to this sample. For a dependency-free app, omit it for the full contract run.
+6. Open the `reports[].htmlPath` returned by the tool. The plugin writes the HTML report and CTRF data under a fresh `.specmatic-mcp/<run-id>/` directory.
+
+**Result:** One test executed and passed. The report marks `GET /orders → 200` covered. It shows other contract scenarios as outside the filter, so this result measures only the selected response. The run log also warned about unpaired examples elsewhere in the spec.
+
+**Rerun after clearing `reports/`:** One test passed. The plugin produced an [HTML coverage report](.specmatic-mcp/181fdfab-9b6d-4fa3-bc94-b35025fe0e0e/test/html/index.html), [CTRF JSON](.specmatic-mcp/181fdfab-9b6d-4fa3-bc94-b35025fe0e0e/test/ctrf/ctrf-report.json), and [run log](.specmatic-mcp/181fdfab-9b6d-4fa3-bc94-b35025fe0e0e/mcp-tool.log). The `reports/` directory stayed empty.
+
+## Level 3 · Mock Inventory and run the full suite
+
+1. Restore the three Inventory SOAP fixtures in [wsdls/inventory_examples](wsdls/inventory_examples) from the upstream sample. In [specmatic.yaml](specmatic.yaml), add [inventory.wsdl](wsdls/inventory.wsdl) as a dependency with `wsdl.type: mock` on port 9000. The plugin's `validate_config` tool accepted the config.
+2. Start a fresh app instance so the in-memory data starts from its default state.
+
+   ```sh
+   INVENTORY_API_URL=http://127.0.0.1:9000/ws java -jar target/order-api-1.0-SNAPSHOT.jar --server.address=127.0.0.1
+   ```
+
+3. Call `run_test_suite` with the absolute `configPath` and omit the filter. In Enterprise v1.31.1, MCP stopped before executing tests because its configured-example validator does not support WSDL. See the [MCP preflight log](.specmatic-mcp/680511c1-df67-49ea-9222-9d47899e4356/mcp-tool.log).
+4. From the repo root, run the same config through the Enterprise CLI. Use the Java home and JAR registered with the plugin.
+
+   ```sh
+   "$(cat ~/.specmatic/java-home)/bin/java" -jar ~/.specmatic/specmatic-enterprise.jar run-suite --agent
+   ```
+
+The CLI loaded all three SOAP fixtures, started the mock, and ran the unfiltered suite. **293 tests ran, 273 passed, and 20 failed. Reported API coverage was 50% across 36 eligible operation/response combinations.** Product and order creation scenarios passed with Inventory mocked. All 20 failures were item routes that expected HTTP 200 and received 404. The report captures this baseline for investigating those scenarios.
+
+- [HTML coverage report](build/reports/specmatic/test/html/index.html)
+- [CTRF JSON](build/reports/specmatic/test/ctrf/ctrf-report.json)

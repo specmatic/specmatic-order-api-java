@@ -1,0 +1,62 @@
+---
+version: 3
+systemUnderTest:
+  service:
+    $ref: "#/components/services/systemUnderTest"
+    runOptions:
+      $ref: "#/components/runOptions/systemUnderTest"
+dependencies:
+  services:
+  - service:
+      $ref: "#/components/services/inventory"
+      runOptions:
+        $ref: "#/components/runOptions/inventory"
+specmatic:
+  governance:
+    report:
+      formats:
+      - "html"
+      - "ctrf"
+      outputDirectory: "./build/reports/specmatic"
+  settings:
+    test:
+      schemaResiliencyTests: "all"
+components:
+  sources:
+    local:
+      filesystem:
+        directory: "."
+  services:
+    systemUnderTest:
+      definitions:
+      - definition:
+          source:
+            $ref: "#/components/sources/local"
+          specs:
+          - spec:
+              id: "openapi/api_order_v5.yaml"
+              path: "openapi/api_order_v5.yaml"
+    inventory:
+      definitions:
+      - definition:
+          source:
+            $ref: "#/components/sources/local"
+          specs:
+          - "wsdls/inventory.wsdl"
+  runOptions:
+    inventory:
+      wsdl:
+        type: "mock"
+        host: "127.0.0.1"
+        port: 9000
+    systemUnderTest:
+      openapi:
+        type: "test"
+        baseUrl: "http://127.0.0.1:8090"
+        specs:
+        - spec:
+            id: "openapi/api_order_v5.yaml"
+            securitySchemes:
+              ApiKeyAuth:
+                type: "apiKey"
+                token: "${ORDER_API_TEST_KEY:authenticate}"

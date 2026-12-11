@@ -8,3 +8,4 @@ lib/*
 kafka-logs
 .java-version
 .images
+.specmatic-mcp
