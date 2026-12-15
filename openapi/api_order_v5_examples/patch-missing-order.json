@@ -1,0 +1,28 @@
+{
+  "name": "patch-missing-order",
+  "http-request": {
+    "method": "PATCH",
+    "path": "/orders/999999",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authenticate": "test"
+    },
+    "body": {
+      "productid": 10,
+      "count": 1,
+      "status": "pending"
+    }
+  },
+  "http-response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "status": 404,
+      "timestamp": "2026-01-01T00:00:00Z",
+      "error": "Request failed",
+      "message": "patch-missing-order"
+    }
+  }
+}

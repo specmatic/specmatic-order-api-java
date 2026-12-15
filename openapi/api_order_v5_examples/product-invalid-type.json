@@ -1,0 +1,27 @@
+{
+  "name": "product-invalid-type",
+  "http-request": {
+    "method": "POST",
+    "path": "/products",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authenticate": "test",
+      "Idempotency-Key": "(uuid)"
+    },
+    "body": {
+      "name": "Pocket guide",
+      "type": "unknown",
+      "inventory": 50
+    }
+  },
+  "http-response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "status": 400,
+      "error": "Bad Request"
+    }
+  }
+}

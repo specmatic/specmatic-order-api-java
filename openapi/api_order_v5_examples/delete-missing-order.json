@@ -1,0 +1,22 @@
+{
+  "name": "delete-missing-order",
+  "http-request": {
+    "method": "DELETE",
+    "path": "/orders/999999",
+    "headers": {
+      "Authenticate": "test"
+    }
+  },
+  "http-response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "status": 404,
+      "timestamp": "2026-01-01T00:00:00Z",
+      "error": "Request failed",
+      "message": "delete-missing-order"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+overlay: 1.0.0
+info:
+  title: Order search parameters supported by Orders.search
+  version: '1.0'
+actions:
+  - target: "$.paths['/orders'].get"
+    update:
+      parameters:
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/OrderStatus'
+        - name: productid
+          in: query
+          schema:
+            type: integer

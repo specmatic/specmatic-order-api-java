@@ -1,0 +1,23 @@
+{
+  "name": "inventory-midrange",
+  "http-request": {
+    "method": "PATCH",
+    "path": "/products/30",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authenticate": "test"
+    },
+    "body": {
+      "name": "Pocket guide",
+      "type": "book",
+      "inventory": 50
+    }
+  },
+  "http-response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/plain"
+    },
+    "body": "success"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "orders-pending",
+  "http-request": {
+    "method": "GET",
+    "path": "/orders",
+    "query": {
+      "status": "pending"
+    }
+  },
+  "http-response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": []
+  }
+}

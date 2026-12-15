@@ -10,4 +10,4 @@ build:
     paths:
       - .m2/repository
   script:
-    - ./mvnw --batch-mode verify
+    - ./mvnw --batch-mode verify -DskipSpecmaticContractTest=true

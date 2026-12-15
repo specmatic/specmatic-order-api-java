@@ -1,0 +1,25 @@
+{
+  "name": "order-single-unit",
+  "http-request": {
+    "method": "POST",
+    "path": "/orders",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authenticate": "test",
+      "Idempotency-Key": "(uuid)"
+    },
+    "body": {
+      "productid": 10,
+      "count": 1
+    }
+  },
+  "http-response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "id": 1
+    }
+  }
+}

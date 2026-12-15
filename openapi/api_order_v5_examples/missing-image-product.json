@@ -1,0 +1,26 @@
+{
+  "name": "missing-image-product",
+  "http-request": {
+    "method": "PUT",
+    "path": "/products/999999/image",
+    "multipart-formdata": [
+      {
+        "name": "image",
+        "filename": "openapi/box_image.jpg",
+        "contentType": "image/jpeg"
+      }
+    ]
+  },
+  "http-response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "status": 404,
+      "timestamp": "2026-01-01T00:00:00Z",
+      "error": "Request failed",
+      "message": "missing-image-product"
+    }
+  }
+}

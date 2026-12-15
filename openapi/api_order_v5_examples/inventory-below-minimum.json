@@ -1,0 +1,26 @@
+{
+  "name": "inventory-below-minimum",
+  "http-request": {
+    "method": "PATCH",
+    "path": "/products/30",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authenticate": "test"
+    },
+    "body": {
+      "name": "Pocket guide",
+      "type": "book",
+      "inventory": 0
+    }
+  },
+  "http-response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "status": 400,
+      "error": "Bad Request"
+    }
+  }
+}

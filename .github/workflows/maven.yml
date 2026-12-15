@@ -2,14 +2,96 @@ name: Maven build
 
 on: [push, pull_request]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
           cache: maven
-      - run: ./mvnw --batch-mode verify
+      - name: Build and run tests
+        shell: bash
+        env:
+          SPECMATIC_LICENSE_CONTENT: ${{ secrets.SPECMATIC_LICENSE_KEY }}
+          SKIP_SPECMATIC: ${{ github.actor == 'dependabot[bot]' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork) }}
+        run: |
+          if [[ "$SKIP_SPECMATIC" == true ]]; then
+            ./mvnw --batch-mode verify -DskipSpecmaticContractTest=true
+            exit
+          fi
+          if [[ -z "$SPECMATIC_LICENSE_CONTENT" ]]; then
+            echo "::error::Specmatic contract tests require the SPECMATIC_LICENSE_KEY secret."
+            exit 1
+          fi
+          ./mvnw --batch-mode verify
+          test -s build/reports/specmatic/test/html/index.html
+          test -s build/reports/specmatic/test/ctrf/ctrf-report.json
+      - name: Upload contract test reports
+        if: ${{ !cancelled() && hashFiles('build/reports/specmatic/test/**') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: specmatic-contract-reports
+          path: build/reports/specmatic/test/
+      - name: Publish CTRF test summary
+        if: ${{ !cancelled() && hashFiles('build/reports/specmatic/test/ctrf/ctrf-report.json') != '' }}
+        uses: ctrf-io/github-test-reporter@v1
+        with:
+          report-path: build/reports/specmatic/test/ctrf/ctrf-report.json
+          summary-report: true
+
+  lint:
+    if: ${{ github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || !github.event.pull_request.head.repo.fork) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Lint the Order API contract
+        shell: bash
+        env:
+          SPECMATIC_LICENSE_CONTENT: ${{ secrets.SPECMATIC_LICENSE_KEY }}
+        run: |
+          if [[ -z "$SPECMATIC_LICENSE_CONTENT" ]]; then
+            echo "::error::Specmatic linting requires the SPECMATIC_LICENSE_KEY secret."
+            exit 1
+          fi
+          status=0
+          docker run --rm --env SPECMATIC_LICENSE_CONTENT \
+            --volume "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" \
+            --workdir "$GITHUB_WORKSPACE" specmatic/enterprise:1.31.1 \
+            lint openapi/api_order_v5.yaml --config specmatic-linter.yaml || status=$?
+          report_dir=build/reports/specmatic/lint/openapi
+          if [[ ! -s "$report_dir/lint-report-api_order_v5.sarif" || ! -s "$report_dir/html/index.html" ]]; then
+            echo "::error::Specmatic did not produce both lint reports (exit code $status)."
+            exit 1
+          fi
+          if [[ "$status" == 1 ]]; then
+            echo "::warning::Specmatic found lint errors. See the SARIF and HTML reports."
+          elif [[ "$status" != 0 ]]; then
+            echo "::error::Specmatic linting failed (exit code $status)."
+            exit 1
+          fi
+      - name: Upload lint reports
+        if: ${{ !cancelled() && hashFiles('build/reports/specmatic/lint/**') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: specmatic-lint-reports
+          path: build/reports/specmatic/lint/
+      - name: Publish SARIF to code scanning
+        if: ${{ !cancelled() && hashFiles('build/reports/specmatic/lint/openapi/lint-report-api_order_v5.sarif') != '' }}
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: build/reports/specmatic/lint/openapi/lint-report-api_order_v5.sarif
+          category: specmatic-openapi-lint
