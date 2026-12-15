@@ -48,7 +48,10 @@ The independent JUnit check for invalid order status runs in both modes.
 ## GitHub Actions
 
 Set the repository or organization Actions secret `SPECMATIC_LICENSE_KEY` to the
-Specmatic Enterprise license content. Pushes and same-repository pull requests run
+Specmatic Enterprise license content. Set the Actions variable
+`SPECMATIC_DOCKER_HUB_USERNAME` and secret `SPECMATIC_DOCKER_HUB_TOKEN` to
+Docker Hub credentials with pull access to `specmatic/enterprise`.
+Pushes and same-repository pull requests run
 the contract suite through Maven and lint the Order OpenAPI document in a separate
 job. Fork and Dependabot pull requests run Maven with the licensed suite skipped.
 
