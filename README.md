@@ -27,7 +27,7 @@ Run `./mvnw test` with Java 17, Docker, a Specmatic Enterprise license in
 
 [ContractTest](src/test/java/com/store/ContractTest.kt) starts Spring Boot on a random
 port, uses the test database seed, and reserves two idempotency keys for conflict tests.
-Testcontainers runs `specmatic/enterprise:1.31.1 run-suite --agent` with
+Testcontainers runs `specmatic/enterprise-snapshots:1.31.1 run-suite --agent` with
 [specmatic.yaml](specmatic.yaml). The test supplies `PROVIDER_URL` and `INVENTORY_URL`
 and routes SOAP calls to the [Inventory WSDL](wsdls/inventory.wsdl) mock on
 `localhost:9000/ws`. The stock example returns 50 to stay within the Order API limits.
@@ -50,7 +50,7 @@ The independent JUnit check for invalid order status runs in both modes.
 Set the repository or organization Actions secret `SPECMATIC_LICENSE_KEY` to the
 Specmatic Enterprise license content. Set the Actions variable
 `SPECMATIC_DOCKER_HUB_USERNAME` and secret `SPECMATIC_DOCKER_HUB_TOKEN` to
-Docker Hub credentials with pull access to `specmatic/enterprise`.
+Docker Hub credentials with pull access to `specmatic/enterprise-snapshots`.
 Pushes and same-repository pull requests run
 the contract suite through Maven and lint the Order OpenAPI document in a separate
 job. Fork and Dependabot pull requests run Maven with the licensed suite skipped.

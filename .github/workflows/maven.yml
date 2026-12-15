@@ -81,7 +81,7 @@ jobs:
           status=0
           docker run --rm --env SPECMATIC_LICENSE_CONTENT \
             --volume "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" \
-            --workdir "$GITHUB_WORKSPACE" specmatic/enterprise:1.31.1 \
+            --workdir "$GITHUB_WORKSPACE" specmatic/enterprise-snapshots:1.31.1 \
             lint openapi/api_order_v5.yaml --config specmatic-linter.yaml || status=$?
           report_dir=build/reports/specmatic/lint/openapi
           if [[ ! -s "$report_dir/lint-report-api_order_v5.sarif" || ! -s "$report_dir/html/index.html" ]]; then

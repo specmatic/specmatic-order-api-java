@@ -49,7 +49,7 @@ class ContractTest {
         val reports = Files.createDirectories(project.resolve("build/reports/$output"))
         val workDir = "/usr/src/app"
 
-        GenericContainer("specmatic/enterprise:1.31.1").use { suite ->
+        GenericContainer("specmatic/enterprise-snapshots:1.31.1").use { suite ->
             suite.withCommand("run-suite", "--agent")
                 .withWorkingDirectory(workDir)
                 .withCopyFileToContainer(MountableFile.forHostPath(project.resolve("specmatic.yaml")), "$workDir/specmatic.yaml")
