@@ -4,7 +4,6 @@ build/*
 lib/*
 *.iml
 *.idea
-.specmatic
 .vscode/*
 kafka-logs
 .java-version
