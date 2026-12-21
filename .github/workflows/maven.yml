@@ -105,6 +105,7 @@ jobs:
         with:
           name: jacoco-report-${{ matrix.name }}
           path: target/site/jacoco
+          retention-days: 3
 
       - name: Upload HTML Test Report
         uses: actions/upload-artifact@v6
@@ -112,6 +113,7 @@ jobs:
         with:
           name: html-report-${{ matrix.name }}
           path: build/reports/specmatic/test/html
+          retention-days: 3
 
       - name: Upload CTRF Test Report
         uses: actions/upload-artifact@v6
@@ -119,14 +121,15 @@ jobs:
         with:
           name: ctrf-report-${{ matrix.name }}
           path: build/reports/specmatic/test/ctrf/*.json
-          retention-days: 5
+          retention-days: 3
 
       - name: Upload target jar for Docker
         uses: actions/upload-artifact@v6
-        if: ${{ matrix.name == 'junit' }}
+        if: ${{ matrix.name == 'junit' && github.ref == 'refs/heads/main' && inputs.orchestrator_run_suffix == '' }}
         with:
           name: jar
           path: target/*.jar
+          retention-days: 3
 
   docker:
     if: ${{ github.ref == 'refs/heads/main' && inputs.orchestrator_run_suffix == '' }}
@@ -160,6 +163,8 @@ jobs:
 
       - name: Build and push Docker image (multi-platform)
         uses: docker/build-push-action@v6
+        env:
+          DOCKER_BUILD_RECORD_RETENTION_DAYS: "3"
         with:
           context: .
           push: true
