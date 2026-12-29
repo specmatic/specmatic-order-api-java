@@ -32,6 +32,9 @@ jobs:
           - name: docker
             testName: ContractTestUsingTestContainerTest
             needsCliInstall: false
+          - name: docker-run
+            testName: ContractTestUsingDockerTest
+            needsCliInstall: false
           - name: cli
             testName: ContractTestUsingCLITest
             needsCliInstall: true

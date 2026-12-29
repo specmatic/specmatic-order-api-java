@@ -39,13 +39,13 @@ components:
     orderApiServiceTest:
       openapi:
         type: test
-        host: localhost
+        host: "{APPLICATION_HOST:localhost}"
         port: 8090
         filter: "PATH!='/internal/metrics'"
     inventoryServiceMock:
       wsdl:
         type: mock
-        host: localhost
+        host: "{INVENTORY_HOST:localhost}"
         port: 9000
 specmatic:
   governance:

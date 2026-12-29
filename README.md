@@ -52,6 +52,20 @@ For **Windows Command Prompt**:
 mvnw.cmd test -Dtest=ContractTestUsingTestContainerTest
 ```
 
+#### Contract Tests Using Docker
+
+These use `docker run`, so they need Docker but not Testcontainers or a Specmatic JAR.
+
+For **Unix based systems** and **Windows PowerShell**:
+```shell
+./mvnw test -Dtest=ContractTestUsingDockerTest
+```
+
+For **Windows Command Prompt**:
+```shell
+mvnw.cmd test -Dtest=ContractTestUsingDockerTest
+```
+
 ### 3. Using Docker Desktop
 
 For **Unix based systems** and **Windows PowerShell**:
