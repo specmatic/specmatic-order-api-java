@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, "onboarding/eval-**" ]
   pull_request:
     branches: [ main ]
 
