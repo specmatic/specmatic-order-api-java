@@ -1,0 +1,26 @@
+{
+  "http-request": {
+    "method": "POST",
+    "path": "/products",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authenticate": "API-TOKEN-SPEC",
+      "Idempotency-Key": "10000000-0000-4000-8000-000000000001"
+    },
+    "body": {
+      "name": "Contract fixture",
+      "type": "gadget",
+      "inventory": 10
+    }
+  },
+  "http-response": {
+    "status": 422,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "status": 422,
+      "error": "Unprocessable Entity"
+    }
+  }
+}

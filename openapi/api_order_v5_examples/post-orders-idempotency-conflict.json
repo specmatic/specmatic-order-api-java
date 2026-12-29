@@ -1,0 +1,25 @@
+{
+  "http-request": {
+    "method": "POST",
+    "path": "/orders",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authenticate": "API-TOKEN-SPEC",
+      "Idempotency-Key": "10000000-0000-4000-8000-000000000002"
+    },
+    "body": {
+      "productid": 10,
+      "count": 1
+    }
+  },
+  "http-response": {
+    "status": 422,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "status": 422,
+      "error": "Unprocessable Entity"
+    }
+  }
+}

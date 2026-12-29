@@ -1,0 +1,19 @@
+{
+  "http-request": {
+    "method": "DELETE",
+    "path": "/orders/2147483647",
+    "headers": {
+      "Authenticate": "API-TOKEN-SPEC"
+    }
+  },
+  "http-response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "status": 404,
+      "error": "Not Found"
+    }
+  }
+}
