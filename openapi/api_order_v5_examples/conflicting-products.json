@@ -1,0 +1,23 @@
+{
+  "http-request": {
+    "method": "POST",
+    "path": "/products",
+    "headers": {
+      "Authenticate": "API-TOKEN-SPEC",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "a4de5ada-0709-4a15-ace2-e0f00700f950"
+    },
+    "body": {
+      "name": "Conflicting product",
+      "type": "gadget",
+      "inventory": 10
+    }
+  },
+  "http-response": {
+    "status": 422,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {}
+  }
+}
