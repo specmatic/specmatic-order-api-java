@@ -1,0 +1,25 @@
+{
+  "http-request": {
+    "method": "POST",
+    "path": "/products",
+    "headers": {
+      "Authenticate": "API-TOKEN-SPEC",
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000422",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "name": "Conflict",
+      "type": "gadget",
+      "inventory": 10
+    }
+  },
+  "http-response": {
+    "status": 422,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "status": 422
+    }
+  }
+}

@@ -9,5 +9,17 @@ build:
   cache:
     paths:
       - .m2/repository
+  before_script:
+    - apk add --no-cache bash curl
+    - |
+      bash -o pipefail -c 'curl -fsSL https://docs.specmatic.io/install-specmatic-enterprise.sh | bash'
+      java -jar "$HOME/.specmatic/specmatic-enterprise.jar" --version
   script:
+    - bash ./lint-api.sh || echo "Specmatic lint exited with status $?"
     - ./mvnw --batch-mode verify
+  artifacts:
+    when: always
+    paths:
+      - build/reports/specmatic/
+    reports:
+      junit: target/surefire-reports/TEST-*.xml

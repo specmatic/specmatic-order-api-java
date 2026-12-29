@@ -1,0 +1,19 @@
+{
+  "http-request": {
+    "method": "PUT",
+    "path": "/products/10/image",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {}
+  },
+  "http-response": {
+    "status": 415,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "status": 415
+    }
+  }
+}

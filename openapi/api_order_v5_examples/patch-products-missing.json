@@ -1,0 +1,24 @@
+{
+  "http-request": {
+    "method": "PATCH",
+    "path": "/products/999999",
+    "headers": {
+      "Authenticate": "API-TOKEN-SPEC",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "name": "Updated",
+      "type": "gadget",
+      "inventory": 10
+    }
+  },
+  "http-response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "status": 404
+    }
+  }
+}
