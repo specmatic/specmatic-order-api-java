@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, "onboarding/eval-docker-ci**" ]
   pull_request:
     branches: [ main ]
 
