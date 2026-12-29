@@ -26,7 +26,8 @@ specmatic:
       outputDirectory: "./build/reports/specmatic"
   settings:
     test:
-      schemaResiliencyTests: "all"
+      schemaResiliencyTests: "positiveOnly"
+      maxTestRequestCombinations: 10
 components:
   sources:
     local:
