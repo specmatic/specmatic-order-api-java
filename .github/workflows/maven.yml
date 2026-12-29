@@ -19,5 +19,24 @@ jobs:
           java-version: 17
           cache: maven
 
+      - name: Install Specmatic Enterprise
+        run: |
+          set -eo pipefail
+          curl -fsSL https://docs.specmatic.io/install-specmatic-enterprise.sh | bash
+          java -jar "$HOME/.specmatic/specmatic-enterprise.jar" --version
+
+      - name: Lint the OpenAPI specification
+        continue-on-error: true
+        run: ./lint-specs.sh
+
       - name: Build with Maven
+        env:
+          SPECMATIC_LICENSE_CONTENT: ${{ secrets.SPECMATIC_LICENSE_CONTENT }}
         run: ./mvnw --batch-mode --no-transfer-progress verify
+
+      - name: Upload Specmatic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: specmatic-reports
+          path: build/reports/specmatic/

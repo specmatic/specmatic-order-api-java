@@ -1,0 +1,20 @@
+{
+  "http-request": {
+    "method": "POST",
+    "path": "/products",
+    "headers": {
+      "Authenticate": "contract-test",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "90000000-0000-4000-8000-000000000002"
+    },
+    "body": {
+      "name": "Conflicting product",
+      "type": "gadget",
+      "inventory": 10
+    }
+  },
+  "http-response": {
+    "status": 422,
+    "body": {}
+  }
+}

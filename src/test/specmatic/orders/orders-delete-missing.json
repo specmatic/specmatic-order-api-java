@@ -1,0 +1,13 @@
+{
+  "http-request": {
+    "method": "DELETE",
+    "path": "/orders/999999",
+    "headers": {
+      "Authenticate": "contract-test"
+    }
+  },
+  "http-response": {
+    "status": 404,
+    "body": {}
+  }
+}

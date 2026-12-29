@@ -1,0 +1,14 @@
+{
+  "http-request": {
+    "method": "PUT",
+    "path": "/products/30/image",
+    "headers": {
+      "Content-Type": "text/plain"
+    },
+    "body": "image"
+  },
+  "http-response": {
+    "status": 415,
+    "body": {}
+  }
+}

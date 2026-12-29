@@ -1,0 +1,19 @@
+{
+  "http-request": {
+    "method": "PATCH",
+    "path": "/orders/999999",
+    "headers": {
+      "Authenticate": "contract-test",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "productid": 10,
+      "count": 1,
+      "status": "pending"
+    }
+  },
+  "http-response": {
+    "status": 404,
+    "body": {}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "http-request": {
+    "method": "PATCH",
+    "path": "/products/999999",
+    "headers": {
+      "Authenticate": "contract-test",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "name": "Missing product",
+      "type": "gadget",
+      "inventory": 10
+    }
+  },
+  "http-response": {
+    "status": 404,
+    "body": {}
+  }
+}

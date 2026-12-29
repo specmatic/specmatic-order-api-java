@@ -1,0 +1,19 @@
+{
+  "http-request": {
+    "method": "POST",
+    "path": "/orders",
+    "headers": {
+      "Authenticate": "contract-test",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "90000000-0000-4000-8000-000000000001"
+    },
+    "body": {
+      "productid": 10,
+      "count": 1
+    }
+  },
+  "http-response": {
+    "status": 422,
+    "body": {}
+  }
+}

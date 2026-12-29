@@ -1,0 +1,10 @@
+{
+  "http-request": {
+    "method": "GET",
+    "path": "/products/999999"
+  },
+  "http-response": {
+    "status": 404,
+    "body": {}
+  }
+}
