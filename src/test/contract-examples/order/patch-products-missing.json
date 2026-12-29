@@ -1,0 +1,22 @@
+{
+  "http-request": {
+    "method": "PATCH",
+    "path": "/products/99999",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authenticate": "API-TOKEN-SPEC"
+    },
+    "body": {
+      "name": "Contract fixture",
+      "type": "gadget",
+      "inventory": 10
+    }
+  },
+  "http-response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {}
+  }
+}

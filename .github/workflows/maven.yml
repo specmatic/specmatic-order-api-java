@@ -9,6 +9,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
     steps:
       - uses: actions/checkout@v6
 
@@ -19,5 +22,35 @@ jobs:
           java-version: 17
           cache: maven
 
+      - name: Lint OpenAPI
+        continue-on-error: true
+        env:
+          SPECMATIC_LICENSE_CONTENT: ${{ secrets.SPECMATIC_LICENSE_CONTENT }}
+        run: ./lint-api
+
       - name: Build with Maven
+        env:
+          SPECMATIC_LICENSE_CONTENT: ${{ secrets.SPECMATIC_LICENSE_CONTENT }}
         run: ./mvnw --batch-mode --no-transfer-progress verify
+
+      - name: Publish lint SARIF
+        if: ${{ always() && vars.SPECMATIC_UPLOAD_SARIF == 'true' && hashFiles('build/reports/specmatic/lint/combined.json') != '' }}
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: build/reports/specmatic/lint/combined.json
+          category: specmatic-openapi-lint
+
+      - name: Summarize contract tests
+        if: ${{ always() && hashFiles('build/reports/specmatic/test/ctrf/ctrf-report.json') != '' }}
+        run: |
+          jq -r '.results.summary | "### Specmatic contract tests\n\nTests: \(.tests) · Passed: \(.passed) · Failed: \(.failed)"' \
+            build/reports/specmatic/test/ctrf/ctrf-report.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Specmatic and Maven test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: specmatic-reports
+          path: |
+            build/reports/specmatic/
+            target/surefire-reports/

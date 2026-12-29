@@ -1,0 +1,22 @@
+{
+  "http-request": {
+    "method": "PATCH",
+    "path": "/orders/99999",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authenticate": "API-TOKEN-SPEC"
+    },
+    "body": {
+      "productid": 10,
+      "count": 2,
+      "status": "pending"
+    }
+  },
+  "http-response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {}
+  }
+}

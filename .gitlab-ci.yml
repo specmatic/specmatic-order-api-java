@@ -10,4 +10,39 @@ build:
     paths:
       - .m2/repository
   script:
-    - ./mvnw --batch-mode verify
+    - ./mvnw --batch-mode verify '-Dtest=!ContractTestUsingDockerTest' -Dsurefire.failIfNoSpecifiedTests=false
+
+.specmatic:
+  stage: build
+  image: amazoncorretto:17.0.21-alpine
+  services:
+    - name: docker:29-dind
+      alias: docker
+  variables:
+    FF_NETWORK_PER_BUILD: "true"
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  before_script:
+    - apk add --no-cache docker-cli
+    - timeout 60 sh -c 'until docker info >/dev/null 2>&1; do sleep 1; done'
+  artifacts:
+    when: always
+    paths:
+      - build/reports/specmatic/
+
+specmatic-lint:
+  extends: .specmatic
+  script:
+    - ./lint-api
+  allow_failure: true
+
+contract-tests:
+  extends: .specmatic
+  script:
+    - ./mvnw --batch-mode test -Dtest=ContractTestUsingDockerTest
+  artifacts:
+    paths:
+      - build/reports/specmatic/
+      - target/surefire-reports/
+    reports:
+      junit: target/surefire-reports/TEST-*.xml

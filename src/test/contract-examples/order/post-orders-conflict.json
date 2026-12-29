@@ -1,0 +1,22 @@
+{
+  "http-request": {
+    "method": "POST",
+    "path": "/orders",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authenticate": "API-TOKEN-SPEC",
+      "Idempotency-Key": "22222222-2222-4222-8222-222222222222"
+    },
+    "body": {
+      "productid": 10,
+      "count": 2
+    }
+  },
+  "http-response": {
+    "status": 422,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {}
+  }
+}

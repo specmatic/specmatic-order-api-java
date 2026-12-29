@@ -1,0 +1,20 @@
+{
+  "http-request": {
+    "method": "PUT",
+    "path": "/products/99999/image",
+    "multipart-formdata": [
+      {
+        "name": "image",
+        "filename": "@openapi/box_image.jpg",
+        "contentType": "image/jpeg"
+      }
+    ]
+  },
+  "http-response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {}
+  }
+}
