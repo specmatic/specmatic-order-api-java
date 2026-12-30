@@ -1,0 +1,22 @@
+{
+  "http-request": {
+    "method": "PUT",
+    "path": "/products/10/image",
+    "headers": {
+      "Content-Type": "text/plain"
+    },
+    "body": "not an image"
+  },
+  "http-response": {
+    "status": 415,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "timestamp": "2026-01-01T00:00:00Z",
+      "status": 415,
+      "error": "Unsupported Media Type",
+      "message": "Content-Type 'text/plain' is not supported"
+    }
+  }
+}

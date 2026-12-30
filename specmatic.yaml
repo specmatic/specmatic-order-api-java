@@ -1,0 +1,67 @@
+---
+version: 3
+systemUnderTest:
+  service:
+    $ref: "#/components/services/systemUnderTest"
+    runOptions:
+      $ref: "#/components/runOptions/systemUnderTest"
+    data:
+      examples:
+      - directories:
+        - "src/test/resources/specmatic/api_order_v5"
+dependencies:
+  services:
+  - service:
+      $ref: "#/components/services/inventory"
+      runOptions:
+        $ref: "#/components/runOptions/inventoryMock"
+      data:
+        examples:
+        - directories:
+          - "src/test/resources/specmatic/inventory"
+specmatic:
+  governance:
+    report:
+      formats:
+      - "html"
+      - "ctrf"
+      outputDirectory: "./build/reports/specmatic"
+  settings:
+    test:
+      schemaResiliencyTests: "all"
+      maxTestRequestCombinations: 10
+components:
+  sources:
+    local:
+      filesystem:
+        directory: "."
+  services:
+    systemUnderTest:
+      definitions:
+      - definition:
+          source:
+            $ref: "#/components/sources/local"
+          specs:
+          - "openapi/api_order_v5.yaml"
+    inventory:
+      definitions:
+      - definition:
+          source:
+            $ref: "#/components/sources/local"
+          specs:
+          - spec:
+              id: "inventory"
+              path: "wsdls/inventory.wsdl"
+  runOptions:
+    systemUnderTest:
+      openapi:
+        type: "test"
+        baseUrl: "{PROVIDER_URL:http://localhost:8090}"
+        filter: "!(PATH='/products' && METHOD='GET' && STATUS='200')"
+    inventoryMock:
+      wsdl:
+        type: "mock"
+        specs:
+        - spec:
+            id: "inventory"
+            baseUrl: "{INVENTORY_URL:http://localhost:8095}"
