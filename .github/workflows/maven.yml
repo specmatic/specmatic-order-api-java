@@ -9,6 +9,11 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # To publish the lint report
+    env:
+      SPECMATIC_LICENSE_CONTENT: ${{ secrets.SPECMATIC_LICENSE_CONTENT }} # Optional. Empty means the trial license.
     steps:
       - uses: actions/checkout@v6
 
@@ -19,5 +24,35 @@ jobs:
           java-version: 17
           cache: maven
 
-      - name: Build with Maven
+      - name: Install Specmatic
+        run: |
+          set -eo pipefail
+          curl -fsSL https://docs.specmatic.io/install-specmatic-enterprise.sh | bash
+          java -jar "$HOME/.specmatic/specmatic-enterprise.jar" --version
+
+      - name: Lint the API specification
+        continue-on-error: true # The specification has known violations. See the lint report.
+        run: ./scripts/lint-api.sh
+
+      - name: Build with Maven # Includes the contract tests
         run: ./mvnw --batch-mode --no-transfer-progress verify
+
+      - name: Publish the lint report
+        if: always()
+        continue-on-error: true # Private repositories need GitHub Code Security, and pull requests from forks can't publish
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: build/reports/specmatic/lint
+
+      - name: Publish the contract test and coverage report
+        if: always()
+        uses: ctrf-io/github-test-reporter@v1
+        with:
+          report-path: build/reports/specmatic/test/ctrf/*.json
+
+      - name: Upload Specmatic reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: specmatic-reports
+          path: build/reports/specmatic/

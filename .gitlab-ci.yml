@@ -3,11 +3,24 @@ stages:
 
 build:
   stage: build
-  image: amazoncorretto:17.0.21-alpine
+  image: eclipse-temurin:17-jdk-noble # Specmatic's installer does not work on Alpine
   variables:
     MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
   cache:
     paths:
       - .m2/repository
+  before_script:
+    - apt-get update && apt-get install -y curl
+    - curl -fsSL https://docs.specmatic.io/install-specmatic-enterprise.sh -o /tmp/install-specmatic.sh
+    - bash /tmp/install-specmatic.sh
+    - java -jar "$HOME/.specmatic/specmatic-enterprise.jar" --version
   script:
-    - ./mvnw --batch-mode verify
+    # The specification has known violations. Don't use `allow_failure`, which would also ignore failing tests.
+    - ./scripts/lint-api.sh || echo "Lint found problems. See the report."
+    - ./mvnw --batch-mode verify # Includes the contract tests
+  artifacts:
+    when: always
+    paths:
+      - build/reports/specmatic/
+    reports:
+      sarif: build/reports/specmatic/lint/**/*.sarif # Needs GitLab 18.11 or later. Only Ultimate displays it.

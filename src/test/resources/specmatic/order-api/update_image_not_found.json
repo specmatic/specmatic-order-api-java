@@ -1,0 +1,26 @@
+{
+  "name": "UPDATE_IMAGE_NOT_FOUND",
+  "http-request": {
+    "method": "PUT",
+    "path": "/products/9999/image",
+    "multipart-formdata": [
+      {
+        "name": "image",
+        "filename": "@openapi/box_image.jpg",
+        "contentType": "image/jpeg"
+      }
+    ]
+  },
+  "http-response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "timestamp": "2026-01-01T00:00:00Z",
+      "status": 404,
+      "error": "Not Found",
+      "message": "Record 9999 does not exist"
+    }
+  }
+}

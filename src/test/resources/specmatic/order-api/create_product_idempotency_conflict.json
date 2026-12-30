@@ -1,0 +1,29 @@
+{
+  "name": "CREATE_PRODUCT_IDEMPOTENCY_CONFLICT",
+  "http-request": {
+    "method": "POST",
+    "path": "/products",
+    "headers": {
+      "Authenticate": "API-TOKEN-SPEC",
+      "Idempotency-Key": "22222222-2222-4222-8222-222222222222",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "name": "XYZ Fone",
+      "type": "gadget",
+      "inventory": 10
+    }
+  },
+  "http-response": {
+    "status": 422,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "timestamp": "2026-01-01T00:00:00Z",
+      "status": 422,
+      "error": "Unprocessable Entity",
+      "message": "Idempotency key is already used with different request body"
+    }
+  }
+}
