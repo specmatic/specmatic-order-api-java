@@ -1,0 +1,6 @@
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+COPY target/dependency lib
+COPY target/classes classes
+COPY target/test-classes/com/store/contracttest test/com/store/contracttest
+CMD ["java", "-cp", "classes:test:lib/*", "com.store.contracttest.StartWithTestDataKt"]

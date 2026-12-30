@@ -1,0 +1,21 @@
+name: order-api-contract-test
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.contract-test
+    environment:
+      INVENTORY_API_URL: http://suite:8095/ws
+    healthcheck:
+      test: curl -fsS http://localhost:8090/actuator/health
+      interval: 2s
+      retries: 30
+  suite:
+    image: specmatic/enterprise:1.32.1
+    command: run-suite --agent
+    environment:
+      PROVIDER_URL: http://app:8090
+      INVENTORY_URL: http://0.0.0.0:8095
+      SPECMATIC_LICENSE_CONTENT:
+    volumes: [".:/usr/src/app", "~/.specmatic:/root/.specmatic:ro"]
+    depends_on: {app: {condition: service_healthy}}

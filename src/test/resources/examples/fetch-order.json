@@ -1,0 +1,18 @@
+{
+  "http-request": {
+    "method": "GET",
+    "path": "/orders/20"
+  },
+  "http-response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "productid": 10,
+      "count": 1,
+      "id": 20,
+      "status": "pending"
+    }
+  }
+}

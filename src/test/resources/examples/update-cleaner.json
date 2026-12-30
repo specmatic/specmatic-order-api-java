@@ -1,0 +1,21 @@
+{
+  "http-request": {
+    "method": "PATCH",
+    "path": "/products/30",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "name": "Cleaner",
+      "type": "gadget",
+      "inventory": 5
+    }
+  },
+  "http-response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/plain"
+    },
+    "body": "success"
+  }
+}

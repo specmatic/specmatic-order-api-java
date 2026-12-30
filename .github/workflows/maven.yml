@@ -2,9 +2,9 @@ name: Build
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, onboarding/eval-compose ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, onboarding/eval-compose ]
 
 jobs:
   build:
@@ -21,3 +21,23 @@ jobs:
 
       - name: Build with Maven
         run: ./mvnw --batch-mode --no-transfer-progress verify
+
+  contract-tests:
+    runs-on: ubuntu-latest
+    env:
+      SPECMATIC_LICENSE_CONTENT: ${{ secrets.SPECMATIC_LICENSE_CONTENT }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: 17
+          cache: maven
+      - run: ./lint.sh
+        continue-on-error: true
+      - run: ./scripts/contract-tests.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: specmatic-reports
+          path: build/reports/specmatic/

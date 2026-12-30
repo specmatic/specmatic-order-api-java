@@ -16,10 +16,11 @@ import org.springframework.security.web.SecurityFilterChain
 @EnableWebSecurity
 open class TestSecurityConfig {
     @Bean
+    @Order(1)
     open fun testFilterChain(http: HttpSecurity): SecurityFilterChain? {
         val filter = DummyAPIKeyAuthFilter(API_TOKEN)
         filter.setAuthenticationManager(AuthManager())
-        http.csrf().disable().sessionManagement()
+        http.securityMatcher("/products/**", "/orders/**").csrf().disable().sessionManagement()
             .sessionCreationPolicy(SessionCreationPolicy.STATELESS).and()
             .addFilter(filter)
             .authorizeRequests()

@@ -1,0 +1,14 @@
+{
+  "http-request": {
+    "method": "GET",
+    "path": "/products",
+    "query": {"type": "gadget"}
+  },
+  "http-response": {
+    "status": 200,
+    "headers": {"Content-Type": "application/json"},
+    "body": [
+      {"id": 10, "name": "XYZ Phone", "type": "gadget", "inventory": 10, "createdOn": "2023-10-01"}
+    ]
+  }
+}
