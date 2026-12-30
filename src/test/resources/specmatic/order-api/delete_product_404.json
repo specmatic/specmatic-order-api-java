@@ -1,0 +1,21 @@
+{
+  "http-request": {
+    "path": "/products/99999",
+    "method": "DELETE",
+    "headers": {
+      "Authenticate": "API-TOKEN-SPEC"
+    }
+  },
+  "http-response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "timestamp": "2026-01-01T00:00:00Z",
+      "status": 404,
+      "error": "Not Found",
+      "message": "Product Id 99999 does not exist"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "http-request": {
+    "path": "/orders",
+    "method": "POST",
+    "headers": {
+      "Authenticate": "API-TOKEN-SPEC",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "6f1c2f0e-3a55-4b0e-9a37-0c6f5d1a2b02"
+    },
+    "body": {
+      "productid": 10,
+      "count": 2
+    }
+  },
+  "http-response": {
+    "status": 422,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "timestamp": "2026-01-01T00:00:00Z",
+      "status": 422,
+      "error": "Unprocessable Entity",
+      "message": "Idempotency key is already used with different request body"
+    }
+  }
+}

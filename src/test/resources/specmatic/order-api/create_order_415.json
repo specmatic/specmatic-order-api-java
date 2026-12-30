@@ -1,0 +1,24 @@
+{
+  "http-request": {
+    "path": "/orders",
+    "method": "POST",
+    "headers": {
+      "Authenticate": "API-TOKEN-SPEC",
+      "Content-Type": "text/plain",
+      "Idempotency-Key": "6f1c2f0e-3a55-4b0e-9a37-0c6f5d1a2b04"
+    },
+    "body": "unsupported request body"
+  },
+  "http-response": {
+    "status": 415,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "timestamp": "2026-01-01T00:00:00Z",
+      "status": 415,
+      "error": "Unsupported Media Type",
+      "message": "Content-Type 'text/plain' is not supported"
+    }
+  }
+}

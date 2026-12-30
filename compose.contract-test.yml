@@ -1,0 +1,30 @@
+# Runs the application, a mock of the Inventory service and Specmatic together.
+# Start it with scripts/contract-tests.sh.
+name: order-api-contract-test # The script passes the same name
+
+services:
+  app:
+    image: order-api:contract-test-data
+    build:
+      context: .
+      dockerfile: Dockerfile.contract-test
+    environment:
+      INVENTORY_API_URL: http://suite:8095/ws # Specmatic runs the mock
+    healthcheck:
+      test: curl -fsS http://localhost:8090/actuator/health
+      interval: 2s
+      retries: 30
+
+  suite:
+    image: specmatic/enterprise
+    command: run-suite --agent
+    environment:
+      PROVIDER_URL: http://app:8090
+      INVENTORY_URL: http://0.0.0.0:8095
+      SPECMATIC_LICENSE_CONTENT: # Passed on from CI. Empty on a developer's computer.
+    volumes:
+      - .:/usr/src/app
+      - ~/.specmatic:/root/.specmatic:ro # The user's license, if they have one
+    depends_on:
+      app:
+        condition: service_healthy

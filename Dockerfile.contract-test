@@ -1,0 +1,5 @@
+# The project's own image, started with test data. scripts/contract-tests.sh builds that image first.
+FROM order-api:contract-test
+RUN jar -xf order-api.jar
+COPY target/test-classes/com/store/contracttest test/com/store/contracttest
+CMD ["java", "-cp", "BOOT-INF/classes:test:BOOT-INF/lib/*", "com.store.contracttest.StartWithTestDataKt"]

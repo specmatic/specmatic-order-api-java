@@ -11,3 +11,31 @@ build:
       - .m2/repository
   script:
     - ./mvnw --batch-mode verify
+
+contract-tests:
+  stage: build
+  image: amazoncorretto:17.0.21-alpine
+  services:
+    # Runs Docker next to the job, and needs a runner that allows privileged containers.
+    # Only this job can reach it, so it doesn't use TLS.
+    - name: docker:29-dind
+      command: ["--tls=false"]
+  variables:
+    MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  cache:
+    paths:
+      - .m2/repository
+  before_script:
+    - apk add --no-cache docker-cli docker-cli-buildx docker-cli-compose
+  script:
+    # The specification has known violations. Don't use `allow_failure`, which would also ignore failing tests.
+    - ./scripts/lint-api.sh || echo "Lint found problems. See the report."
+    - ./scripts/contract-tests.sh
+  artifacts:
+    when: always
+    paths:
+      - build/reports/specmatic/ # Includes the CTRF report, which GitLab can't display
+    reports:
+      sarif: build/reports/specmatic/lint/**/*.sarif # Needs GitLab 18.11 or later. Only Ultimate displays it.

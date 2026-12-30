@@ -1,0 +1,18 @@
+{
+  "http-request": {
+    "path": "/ws",
+    "method": "POST",
+    "headers": {
+      "SOAPAction": "\"/getInventory\"",
+      "Content-Type": "text/xml"
+    },
+    "body": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><inv:GetInventoryRequest xmlns:inv=\"http://www.example.com/inventory\"><inv:productid>(number)</inv:productid></inv:GetInventoryRequest></soapenv:Body></soapenv:Envelope>"
+  },
+  "http-response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/xml"
+    },
+    "body": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><inv:GetInventoryResponse xmlns:inv=\"http://www.example.com/inventory\"><inv:productid>10</inv:productid><inv:inventory>10</inv:inventory></inv:GetInventoryResponse></soapenv:Body></soapenv:Envelope>"
+  }
+}
