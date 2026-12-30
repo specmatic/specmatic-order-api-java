@@ -1,0 +1,23 @@
+{
+  "http-request": {
+    "method": "PATCH",
+    "path": "/products/10",
+    "headers": {
+      "Content-Type": "text/plain",
+      "Authenticate": "API-TOKEN-SPEC"
+    },
+    "body": "not json"
+  },
+  "http-response": {
+    "status": 415,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "timestamp": "2026-01-01T00:00:00Z",
+      "status": 415,
+      "error": "Unsupported Media Type",
+      "message": "Content-Type 'text/plain' is not supported"
+    }
+  }
+}

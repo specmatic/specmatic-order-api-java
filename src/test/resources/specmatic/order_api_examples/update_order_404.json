@@ -1,0 +1,27 @@
+{
+  "http-request": {
+    "method": "PATCH",
+    "path": "/orders/9999",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authenticate": "API-TOKEN-SPEC"
+    },
+    "body": {
+      "productid": 10,
+      "count": 2,
+      "status": "pending"
+    }
+  },
+  "http-response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "timestamp": "2026-01-01T00:00:00Z",
+      "status": 404,
+      "error": "Not Found",
+      "message": "Order with id 9999 not found"
+    }
+  }
+}

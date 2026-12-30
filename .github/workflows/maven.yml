@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      SPECMATIC_LICENSE_CONTENT: ${{ secrets.SPECMATIC_LICENSE_CONTENT }} # Empty means the trial license
     steps:
       - uses: actions/checkout@v6
 
@@ -19,5 +21,22 @@ jobs:
           java-version: 17
           cache: maven
 
+      - name: Install Specmatic Enterprise
+        run: |
+          set -eo pipefail
+          curl -fsSL https://docs.specmatic.io/install-specmatic-enterprise.sh | bash
+          java -jar "$HOME/.specmatic/specmatic-enterprise.jar" --version
+
+      - name: Lint the API specification
+        continue-on-error: true # Lint violations are reported but don't fail the build
+        run: ./scripts/lint-api.sh
+
       - name: Build with Maven
         run: ./mvnw --batch-mode --no-transfer-progress verify
+
+      - name: Upload Specmatic reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: specmatic-reports
+          path: build/reports/specmatic/

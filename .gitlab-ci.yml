@@ -3,11 +3,22 @@ stages:
 
 build:
   stage: build
-  image: amazoncorretto:17.0.21-alpine
+  image: eclipse-temurin:17-jdk-noble
   variables:
     MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
   cache:
     paths:
       - .m2/repository
+  before_script:
+    - apt-get update && apt-get install -y curl
+    - set -eo pipefail
+    - curl -fsSL https://docs.specmatic.io/install-specmatic-enterprise.sh | bash
+    - java -jar "$HOME/.specmatic/specmatic-enterprise.jar" --version
   script:
+    # Lint violations are reported but don't fail the build.
+    - ./scripts/lint-api.sh || echo "Lint exited with status $?. See the report."
     - ./mvnw --batch-mode verify
+  artifacts:
+    when: always
+    paths:
+      - build/reports/specmatic/
