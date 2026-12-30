@@ -8,7 +8,7 @@ import java.util.Map;
 
 /** Runs Specmatic in Docker against an application on this machine, which it reaches at host.docker.internal. */
 class SpecmaticDockerExecutor {
-    private static final String IMAGE = "specmatic/enterprise:1.32.1";
+    private static final String IMAGE = "specmatic/enterprise:1.32.0";
     // In GitLab CI, Docker usually runs on another host, named in DOCKER_HOST. Everywhere else, it's on this machine.
     private static final URI DOCKER = URI.create(System.getenv().getOrDefault("DOCKER_HOST", ""));
     private static final boolean REMOTE = "tcp".equals(DOCKER.getScheme()) && !"localhost".equals(DOCKER.getHost());
