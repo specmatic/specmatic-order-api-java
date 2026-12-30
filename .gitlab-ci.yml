@@ -5,7 +5,6 @@ stages:
   stage: build
   services:
     - name: docker:29-dind
-      alias: docker
       command: ["--tls=false"]
   variables:
     MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
@@ -32,7 +31,7 @@ contract-tests-alpine:
   extends: .docker
   image: amazoncorretto:17.0.21-alpine
   before_script:
-    - apk add --no-cache docker-cli docker-cli-compose
+    - apk add --no-cache docker-cli docker-cli-buildx docker-cli-compose
   script:
     - ./lint.sh || echo "Lint found problems. See the report."
     - ./scripts/contract-tests.sh
@@ -41,7 +40,7 @@ contract-tests-ubuntu:
   extends: .docker
   image: eclipse-temurin:17-jdk-noble
   before_script:
-    - apt-get update && apt-get install -y docker.io docker-compose-v2
+    - apt-get update && apt-get install -y docker.io docker-buildx docker-compose-v2
   script:
     - ./lint.sh || echo "Lint found problems. See the report."
     - ./scripts/contract-tests.sh
